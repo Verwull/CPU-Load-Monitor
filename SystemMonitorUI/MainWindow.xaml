@@ -1,0 +1,77 @@
+﻿<Window x:Class="SystemMonitorUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Системний Монітор" Height="480" Width="500" Background="#F5F5F5">
+    <StackPanel Margin="20">
+        <TextBlock Text="Моніторинг ресурсів" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <Grid Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                <TextBlock Text="Навантаження CPU:"/>
+                <ProgressBar x:Name="pbCpu" Height="15" Minimum="0" Maximum="100" Margin="0,5,0,0"/>
+                <TextBlock x:Name="txtCpu" Text="0 %" HorizontalAlignment="Right"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                <TextBlock Text="Використання RAM:"/>
+                <ProgressBar x:Name="pbRam" Height="15" Minimum="0" Maximum="100" Margin="0,5,0,0"/>
+                <TextBlock x:Name="txtRam" Text="0 / 0 MB" HorizontalAlignment="Right"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Відслідковування процесів (Виявлення проблем)" FontWeight="Bold" Margin="0,0,0,5"/>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Всього активних процесів: "/>
+            <TextBlock x:Name="txtProcesses" Text="0" FontWeight="Bold" Foreground="#007ACC"/>
+        </StackPanel>
+
+        <Grid Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="txtSearch" Grid.Column="0" Margin="0,0,10,0" Padding="5,2" 
+             ToolTip="Введіть назву процесу для пошуку..." />
+            <Button Grid.Column="1" Content="Зберегти звіт (.txt)" Width="130" Padding="5,2" Click="BtnSaveLog_Click" Margin="0,0,5,0"/>
+            <Button Grid.Column="2" Content="ℹ️ Про програму" Width="110" Padding="5,2" Click="BtnAbout_Click"/>
+        </Grid>
+
+        <DataGrid x:Name="dgProcesses" Height="220" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="❌ Завершити процес" Click="MenuKillProcess_Click" Foreground="Red" FontWeight="Bold"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="60"/>
+                <DataGridTextColumn Header="Ім'я процесу" Binding="{Binding ProcessName}" Width="*"/>
+                <DataGridTextColumn Header="CPU (%)" Binding="{Binding CpuUsageDisplay}" Width="70"/>
+                <DataGridTextColumn Header="Потоки" Binding="{Binding ThreadCount}" Width="60"/>
+                <DataGridTextColumn Header="Пріоритет" Binding="{Binding Priority}" Width="120"/>
+
+                <DataGridTextColumn Header="Пам'ять (MB)" Binding="{Binding RamUsageMB}" Width="100"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="140"/>
+            </DataGrid.Columns>
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Status}" Value="⚠️ Перевантаження">
+                            <Setter Property="Background" Value="#FFCDD2"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+        </DataGrid>
+    </StackPanel>
+</Window>
